@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dubbi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap">
+<style>
+:root{--fg:#ece9ff;--mut:#9c97c8;--line:rgba(160,140,255,.22);--ac:#8b7bff;--ac2:#46d6ff;--ok:#5be3b0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--fg);font:300 16px/1.5 Outfit,system-ui,sans-serif;background:radial-gradient(1200px 700px at 15% -10%,#2a1b6b66,transparent 60%),radial-gradient(900px 600px at 95% 10%,#0b4a7a55,transparent 60%),radial-gradient(800px 600px at 50% 110%,#5b1b6a44,transparent 60%),#07061a;background-attachment:fixed}
+#stars{position:fixed;top:0;left:0;width:1px;height:1px;pointer-events:none;animation:tw 6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.5}to{opacity:1}}@media(prefers-reduced-motion:reduce){#stars{animation:none}}
+main{position:relative;max-width:720px;margin:0 auto;padding:36px 18px 70px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.orb{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--ac) 45%,#2b1b8f);box-shadow:0 0 22px var(--ac)}
+h1{margin:0;font-size:2.1rem;font-weight:700;background:linear-gradient(90deg,#fff,var(--ac2) 60%,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:0 0 24px}
+.card{background:rgba(24,20,56,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 8px 40px #0008}
+h2{font-size:.8rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+.hide{display:none!important}
+#dz{border:1.5px dashed var(--line);border-radius:14px;padding:34px 16px;text-align:center;cursor:pointer;transition:.2s}
+#dz:hover,#dz.over{border-color:var(--ac2);background:#46d6ff0f}
+#dz b{display:block;font-size:1.1rem;font-weight:500}#dz span{color:var(--mut);font-size:.9rem}
+#fname{margin-top:10px;font-weight:500;color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip input{position:absolute;opacity:0}
+.chip span{display:block;padding:7px 14px;border:1px solid var(--line);border-radius:99px;cursor:pointer;font-size:.92rem;transition:.15s}
+.chip:hover span{border-color:var(--ac)}
+.chip input:checked+span{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#06051a;border-color:transparent;font-weight:500}
+.chip input:focus-visible+span{outline:2px solid var(--ac2)}
+details{margin-top:14px;color:var(--mut)}summary{cursor:pointer}
+select{width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#ffffff0d;color:var(--fg);font:inherit}
+select option{background:#14122b}
+.btn{display:block;width:100%;margin-top:18px;padding:14px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#06051a;font:500 1.05rem Outfit,system-ui;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 0 26px #8b7bff55;transition:transform .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px)}.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);box-shadow:none}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.steps i{font-style:normal;padding:4px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mut);font-size:.85rem}
+.steps i.done{color:var(--ok);border-color:var(--ok)}.steps i.on{color:#06051a;background:var(--ac2);border-color:transparent;font-weight:500}
+.bar{height:8px;border-radius:6px;background:#ffffff14;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .5s}
+#msg{margin-top:10px;color:var(--mut)}#err{color:#ff8a7a;font-weight:500;margin-top:8px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fg);font:inherit;cursor:pointer}
+.tabs button.on{border-color:var(--ac2);background:#46d6ff14;font-weight:500}
+video,audio{width:100%;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td{padding:7px 4px;border-top:1px solid var(--line);vertical-align:top}td:first-child{color:var(--mut)}
+#info{color:var(--mut);margin:0 0 12px}
+</style></head><body><div id="stars"></div><main>
+<header><div class="orb"></div><h1>Dubbi</h1></header>
+<p class="sub">Dépose un MP3 ou un MP4, choisis la langue. Le reste est automatique.</p>
+
+<section class="card" id="s1">
+  <h2>1 · Ton fichier</h2>
+  <div id="dz" tabindex="0"><b>Glisse ton fichier ici</b><span>ou clique pour choisir · MP3 ou MP4</span></div>
+  <input type="file" id="file" accept=".mp3,.mp4,audio/mpeg,video/mp4" class="hide">
+  <div id="fname"></div>
+  <h2 style="margin-top:22px">2 · Langue ou dialecte cible</h2>
+  <div class="chips" id="langs"></div>
+  <h2 style="margin-top:22px">3 · Voix</h2>
+  <div class="chips"><label class="chip"><input type="radio" name="g" value="m" checked><span>Homme</span></label><label class="chip"><input type="radio" name="g" value="f"><span>Femme</span></label></div>
+  <details><summary>Options avancées</summary>
+    <select id="mode"><option value="auto">Type : détection automatique</option><option value="music">Type : chanson</option><option value="speech">Type : dialogue</option></select>
+    <select id="engine"><option value="google">Traduction : gratuite (littérale)</option><option value="llm">Traduction : contextuelle (clé Claude)</option></select>
+  </details>
+  <button class="btn" id="go" disabled>Lancer le doublage</button>
+</section>
+
+<section class="card hide" id="s2">
+  <h2>Doublage en cours</h2>
+  <div class="steps" id="steps"></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div id="msg"></div><div id="err"></div>
+</section>
+
+<section class="card hide" id="s3">
+  <h2>Résultat</h2>
+  <p id="info"></p>
+  <div class="tabs"><button class="on" id="tdub">Doublé</button><button id="torig">Original</button></div>
+  <div id="pdub"></div><div id="porig" class="hide"></div>
+  <a class="btn" id="dl" download>Télécharger</a>
+  <details><summary>Voir la traduction ligne par ligne</summary><table id="tbl"></table></details>
+  <button class="btn ghost" id="again">Doubler un autre fichier</button>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const STEPS=[['Audio',0],['Séparation',10],['Transcription',35],['Traduction',55],['Voix',65],['Mixage',92]];
+let file=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('/api/languages').then(r=>r.json()).then(l=>{$('#langs').innerHTML=Object.entries(l).map(([k,v])=>`<label class="chip"><input type="radio" name="t" value="${k}"${k==='en'?' checked':''}><span>${esc(v)}</span></label>`).join('')});
+function setFile(f){
+  if(!f)return;
+  if(!/\.(mp3|mp4)$/i.test(f.name)){$('#fname').textContent='Format non supporté : choisis un MP3 ou un MP4.';return}
+  file=f;$('#fname').textContent=(/\.mp4$/i.test(f.name)?'🎬 ':'🎵 ')+f.name+' · '+(f.size/1048576).toFixed(1)+' Mo';$('#go').disabled=false}
+const dz=$('#dz');
+dz.onclick=()=>$('#file').click();dz.onkeydown=e=>{if(e.key==='Enter')$('#file').click()};
+$('#file').onchange=e=>setFile(e.target.files[0]);
+dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');setFile(e.dataTransfer.files[0])};
+function renderSteps(p){$('#steps').innerHTML=STEPS.map((s,i)=>{const n=STEPS[i+1]?STEPS[i+1][1]:101;return `<i class="${p>=n?'done':p>=s[1]?'on':''}">${s[0]}</i>`}).join('')}
+$('#go').onclick=async()=>{
+  const fd=new FormData();fd.append('file',file);
+  fd.append('target',document.querySelector('[name=t]:checked').value);
+  fd.append('gender',document.querySelector('[name=g]:checked').value);
+  fd.append('mode',$('#mode').value);fd.append('engine',$('#engine').value);
+  $('#s1').classList.add('hide');$('#s2').classList.remove('hide');$('#err').textContent='';renderSteps(0);$('#fill').style.width='2%';$('#msg').textContent='Envoi du fichier…';
+  let id;try{id=(await (await fetch('/api/dub',{method:'POST',body:fd})).json()).id}catch(e){fail('Impossible de joindre le serveur.');return}
+  const t=setInterval(async()=>{
+    const j=await (await fetch('/api/job/'+id)).json();
+    $('#msg').textContent=j.message;$('#fill').style.width=j.progress+'%';renderSteps(j.progress);
+    if(j.status==='error'){clearInterval(t);fail(j.message)}
+    if(j.status==='done'){clearInterval(t);done(id,j)}
+  },1500)};
+function fail(m){$('#err').textContent=m;$('#again').classList.remove('hide');$('#s3').classList.add('hide');const b=document.createElement('button');b.className='btn ghost';b.textContent='Réessayer';b.onclick=()=>location.reload();$('#s2').append(b)}
+function done(id,j){
+  const u='/api/result/'+id,tag=j.video?'video':'audio',ext=j.video?'mp4':'mp3';
+  $('#s2').classList.add('hide');$('#s3').classList.remove('hide');
+  $('#info').textContent='Détecté : '+j.source_lang+(j.dialect?' ('+j.dialect+')':'')+' · '+(j.kind==='music'?'chanson':'dialogue');
+  $('#pdub').innerHTML=`<${tag} controls src="${u}"></${tag}>`;
+  $('#porig').innerHTML=`<${tag} controls src="${URL.createObjectURL(file)}"></${tag}>`;
+  const a=$('#dl');a.href=u;a.download='dubbi_'+file.name.replace(/\.[^.]+$/,'')+'.'+ext;a.textContent='Télécharger le '+ext.toUpperCase();
+  $('#tbl').innerHTML=j.segments.map(s=>`<tr><td>${esc(s.text)}</td><td>${esc(s.dub)}</td></tr>`).join('')}
+$('#tdub').onclick=()=>tab(true);$('#torig').onclick=()=>tab(false);
+function tab(d){$('#tdub').classList.toggle('on',d);$('#torig').classList.toggle('on',!d);$('#pdub').classList.toggle('hide',!d);$('#porig').classList.toggle('hide',d);document.querySelectorAll('video,audio').forEach(m=>m.pause())}
+$('#again').onclick=()=>location.reload();
+(function(){const s=$('#stars'),b=[];for(let i=0;i<150;i++)b.push(`${(Math.random()*100).toFixed(1)}vw ${(Math.random()*100).toFixed(1)}vh 0 ${Math.random()<.2?1:0}px rgba(255,255,255,${(.3+Math.random()*.7).toFixed(2)})`);s.style.boxShadow=b.join(',')})();
+</script></body></html>

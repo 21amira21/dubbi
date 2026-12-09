@@ -1,0 +1,8 @@
+{
+  "name": "Dubbi",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y ffmpeg libsndfile1 && pip install -r requirements.txt",
+  "forwardPorts": [8000],
+  "portsAttributes": {"8000": {"label": "Dubbi", "onAutoForward": "openBrowser"}},
+  "containerEnv": {"HOST": "0.0.0.0", "DEMUCS_MODEL": "htdemucs", "WHISPER_MODEL": "small"}
+}
